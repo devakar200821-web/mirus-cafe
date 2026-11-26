@@ -78,12 +78,6 @@
             cursor: pointer;
         }
         .nav-cta:hover, .button:hover { background: var(--brown); transform: translateY(-2px); }
-        .button.alternate {
-            border: 1px solid rgba(255,255,255,.55);
-            background: transparent;
-            color: white;
-        }
-        .button.alternate:hover { background: rgba(255,255,255,.12); }
         .menu-toggle {
             display: none;
             width: 44px;
@@ -325,13 +319,7 @@
         }
         .visit-box h2 { margin: 0 0 10px; font-size: clamp(38px, 5vw, 58px); }
         .visit-box p { margin: 0; color: #eadfd4; }
-        .visit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
         .visit-box .button { background: var(--white); color: var(--coffee); }
-        .visit-box .button.alternate {
-            border: 1px solid rgba(255,255,255,.55);
-            background: transparent;
-            color: white;
-        }
 
         footer {
             padding: 55px 0 28px;
@@ -415,7 +403,6 @@
             .about-card, .about-card img { min-height: 320px; height: 320px; }
             .values, .menu-grid, .experience-grid { grid-template-columns: 1fr; }
             .visit-box { grid-template-columns: 1fr; padding: 35px 24px; }
-            .visit-actions { display: grid; }
             .visit-box .button { width: 100%; }
             .footer-grid { grid-template-columns: 1fr; gap: 24px; }
             .footer-bottom { display: grid; gap: 8px; }
@@ -571,10 +558,7 @@
                         <h2>Visit us today.</h2>
                         <p>Relax, refresh and enjoy delicious treats at Miru's Cafe.</p>
                     </div>
-                    <div class="visit-actions">
-                        <a class="button" href="https://wa.me/919150353912" target="_blank" rel="noopener">Chat on WhatsApp</a>
-                        <a class="button alternate" href="../">View the other design</a>
-                    </div>
+                    <a class="button" href="https://wa.me/919150353912" target="_blank" rel="noopener">Chat on WhatsApp</a>
                 </div>
             </div>
         </section>
