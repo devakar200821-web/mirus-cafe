@@ -1,0 +1,658 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2b1b13">
+    <meta name="description" content="Miru's Cafe - freshly brewed coffee, delicious food and sweet moments in Coimbatore.">
+    <title>Miru's Cafe | Where Every Sip Feels Special</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+        :root {
+            --cream: #f7f1e7;
+            --latte: #e9ddc9;
+            --white: #fffdf8;
+            --coffee: #2b1b13;
+            --brown: #70452d;
+            --caramel: #c98a55;
+            --gold: #d8a16c;
+            --muted: #76675d;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--coffee);
+            font-family: "DM Sans", sans-serif;
+        }
+        body.menu-open { overflow: hidden; }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+
+        .container {
+            width: min(1160px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(247, 241, 231, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(112, 69, 45, 0.1);
+        }
+        .nav-inner {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+        .nav-links { display: flex; align-items: center; gap: 32px; }
+        .nav-links a { font-size: 15px; font-weight: 600; }
+        .nav-links a:hover { color: var(--brown); }
+        .nav-cta, .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--coffee);
+            color: white;
+            font-weight: 700;
+            transition: 0.25s ease;
+            cursor: pointer;
+        }
+        .nav-cta:hover, .button:hover { background: var(--brown); transform: translateY(-2px); }
+        .button.alternate {
+            border: 1px solid rgba(255,255,255,.55);
+            background: transparent;
+            color: white;
+        }
+        .button.alternate:hover { background: rgba(255,255,255,.12); }
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(43,27,19,.14);
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--coffee);
+            font-size: 22px;
+        }
+
+        .hero {
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 60px;
+            padding: 70px 0 80px;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 18px;
+            color: var(--brown);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--caramel); }
+        h1, h2, h3 { margin-top: 0; font-family: "Playfair Display", serif; }
+        h1 {
+            max-width: 650px;
+            margin-bottom: 22px;
+            font-size: clamp(52px, 7vw, 82px);
+            line-height: .98;
+            letter-spacing: -.045em;
+        }
+        h1 em { color: var(--brown); font-style: italic; }
+        .hero-copy > p {
+            max-width: 550px;
+            margin: 0 0 30px;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.75;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .button.secondary {
+            background: transparent;
+            border: 1px solid rgba(43,27,19,.22);
+            color: var(--coffee);
+        }
+        .button.secondary:hover { background: var(--white); }
+
+        .hero-art {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 500px;
+        }
+        .hero-art::before {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border-radius: 50%;
+            background: var(--latte);
+        }
+        .hero-art img {
+            position: relative;
+            z-index: 2;
+            width: 420px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: drop-shadow(0 25px 25px rgba(43,27,19,.14));
+        }
+        .floating-tag {
+            position: absolute;
+            z-index: 3;
+            right: -8px;
+            bottom: 68px;
+            padding: 14px 18px;
+            border: 1px solid rgba(112,69,45,.12);
+            border-radius: 14px;
+            background: var(--white);
+            box-shadow: 0 15px 40px rgba(43,27,19,.12);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 480px;
+            margin-top: 38px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(43,27,19,.12);
+        }
+        .stat strong { display: block; font-family: "Playfair Display", serif; font-size: 26px; }
+        .stat span { color: var(--muted); font-size: 13px; }
+
+        section { scroll-margin-top: 90px; }
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 34px;
+        }
+        .section-heading h2 { margin: 0; font-size: clamp(38px, 5vw, 58px); letter-spacing: -.03em; }
+        .section-heading p { max-width: 470px; margin: 0; color: var(--muted); line-height: 1.7; }
+
+        .about {
+            padding: 95px 0;
+            background: var(--coffee);
+            color: var(--white);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            align-items: center;
+            gap: 70px;
+        }
+        .about-card {
+            position: relative;
+            min-height: 430px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #d5b18b, #9a6747);
+            overflow: hidden;
+        }
+        .about-card img { width: 100%; height: 430px; object-fit: cover; opacity: .88; }
+        .about .eyebrow { color: var(--gold); }
+        .about h2 { margin-bottom: 22px; font-size: clamp(42px, 5vw, 62px); }
+        .about-copy p { color: #d9cabe; line-height: 1.8; }
+        .values {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .value {
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 14px;
+            color: #f5eee5;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .menu-section { padding: 100px 0; }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+        .filter {
+            min-height: 42px;
+            padding: 0 16px;
+            border: 1px solid rgba(43,27,19,.12);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--coffee);
+            font-weight: 700;
+        }
+        .filter.active, .filter:hover { background: var(--coffee); color: white; border-color: var(--coffee); }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .menu-card {
+            min-height: 135px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            border: 1px solid rgba(43,27,19,.08);
+            border-radius: 18px;
+            background: var(--white);
+            transition: .25s ease;
+        }
+        .menu-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(43,27,19,.08); }
+        .menu-card.hidden { display: none; }
+        .menu-card h3 { margin: 0 0 8px; font-size: 19px; }
+        .menu-card p { margin: 0; color: var(--muted); font-size: 13px; }
+        .category {
+            align-self: flex-start;
+            margin-bottom: 12px;
+            color: var(--brown);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .experience {
+            padding: 90px 0;
+            background: #eadbc7;
+        }
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .experience-card {
+            min-height: 220px;
+            padding: 28px;
+            border-radius: 20px;
+            background: rgba(255,253,248,.78);
+        }
+        .experience-card .icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 24px;
+            border-radius: 50%;
+            background: var(--latte);
+            font-size: 22px;
+        }
+        .experience-card h3 { margin-bottom: 8px; font-size: 22px; }
+        .experience-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+        .visit {
+            padding: 90px 0;
+        }
+        .visit-box {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 30px;
+            padding: 55px;
+            border-radius: 28px;
+            background: var(--brown);
+            color: white;
+        }
+        .visit-box h2 { margin: 0 0 10px; font-size: clamp(38px, 5vw, 58px); }
+        .visit-box p { margin: 0; color: #eadfd4; }
+        .visit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .visit-box .button { background: var(--white); color: var(--coffee); }
+        .visit-box .button.alternate {
+            border: 1px solid rgba(255,255,255,.55);
+            background: transparent;
+            color: white;
+        }
+
+        footer {
+            padding: 55px 0 28px;
+            background: #1f130d;
+            color: #f7f1e7;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 40px;
+        }
+        footer .brand { margin-bottom: 16px; }
+        footer p { color: #bdb0a5; line-height: 1.8; }
+        footer h3 { font-family: "DM Sans", sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: .12em; }
+        .footer-links { display: grid; gap: 10px; color: #d9cabe; }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            color: #97897e;
+            font-size: 13px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                inset: 76px 0 auto;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 18px 20px 24px;
+                background: var(--cream);
+                border-bottom: 1px solid rgba(43,27,19,.1);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 13px 4px; }
+            .nav-links .nav-cta { margin-top: 8px; }
+            .menu-toggle { display: grid; place-items: center; }
+            .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 45px; }
+            .hero-copy { text-align: center; }
+            .hero-copy > p { margin-inline: auto; }
+            .eyebrow { justify-content: center; }
+            .hero-actions, .stats { margin-inline: auto; justify-content: center; }
+            .hero-art { min-height: 420px; }
+            .hero-art::before { width: 360px; height: 360px; }
+            .hero-art img { width: 350px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .container { width: min(100% - 28px, 1160px); }
+            .nav-inner { height: 68px; }
+            .nav-links { top: 68px; }
+            .brand { font-size: 20px; }
+            .brand img { width: 42px; height: 42px; }
+            .hero { min-height: auto; padding: 38px 0 55px; }
+            h1 { font-size: 48px; }
+            .hero-copy > p { font-size: 16px; }
+            .hero-actions { display: grid; }
+            .hero-actions .button { width: 100%; }
+            .hero-art { min-height: 340px; }
+            .hero-art::before { width: 300px; height: 300px; }
+            .hero-art img { width: 290px; }
+            .floating-tag { right: 2px; bottom: 25px; }
+            .stats { max-width: 100%; }
+            .stat strong { font-size: 22px; }
+            .section-heading { display: block; }
+            .section-heading h2 { margin-bottom: 14px; }
+            .about, .menu-section, .experience, .visit { padding: 65px 0; }
+            .about-card, .about-card img { min-height: 320px; height: 320px; }
+            .values, .menu-grid, .experience-grid { grid-template-columns: 1fr; }
+            .visit-box { grid-template-columns: 1fr; padding: 35px 24px; }
+            .visit-actions { display: grid; }
+            .visit-box .button { width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+            .footer-bottom { display: grid; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" aria-label="Main navigation">
+        <div class="container nav-inner">
+            <a class="brand" href="#home" aria-label="Miru's Cafe home">
+                <img src="miru-logo.png" alt="">
+                Miru's Cafe
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#contact">Contact</a>
+                <a class="nav-cta" href="https://wa.me/919150353912" target="_blank" rel="noopener">Order on WhatsApp</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container hero" id="home">
+            <div class="hero-copy reveal">
+                <span class="eyebrow">Freshly brewed in Coimbatore</span>
+                <h1>Your happy place for <em>good coffee.</em></h1>
+                <p>Discover delicious food, freshly brewed coffee and sweet moments that turn an ordinary day into something special.</p>
+                <div class="hero-actions">
+                    <a class="button" href="#menu">Explore the menu</a>
+                    <a class="button secondary" href="#about">Our story</a>
+                </div>
+                <div class="stats" aria-label="Cafe highlights">
+                    <div class="stat"><strong>Fresh</strong><span>Daily ingredients</span></div>
+                    <div class="stat"><strong>Warm</strong><span>Welcoming space</span></div>
+                    <div class="stat"><strong>Cozy</strong><span>Moments to enjoy</span></div>
+                </div>
+            </div>
+            <div class="hero-art reveal">
+                <img src="miru-logo.png" alt="Miru's Cafe coffee emblem">
+                <div class="floating-tag">Open for good moments ☕</div>
+            </div>
+        </div>
+
+        <section class="about" id="about">
+            <div class="container about-grid">
+                <div class="about-card reveal">
+                    <img src="miru-logo.png" alt="Miru's Cafe round logo">
+                </div>
+                <div class="about-copy reveal">
+                    <span class="eyebrow">A little taste of happiness</span>
+                    <h2>Every cup tells a story.</h2>
+                    <p>At Miru's Cafe, we serve more than coffee and food. We create a warm, easygoing place for friends to catch up, students to unwind and everyone to enjoy a peaceful me-time break.</p>
+                    <p>From the first sip of the morning to your evening cravings, every visit is made with care.</p>
+                    <div class="values">
+                        <div class="value">Fresh quality ingredients</div>
+                        <div class="value">Friendly customer care</div>
+                        <div class="value">Relaxing atmosphere</div>
+                        <div class="value">Affordable delicious food</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section" id="menu">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <div>
+                        <span class="eyebrow">Made to make you smile</span>
+                        <h2>Our special menu</h2>
+                    </div>
+                    <p>From rich coffee and chilled shakes to pizzas, sandwiches and sweet treats—there is something special for every craving.</p>
+                </div>
+
+                <div class="filters reveal" aria-label="Menu filters">
+                    <button class="filter active" type="button" data-filter="all">All favorites</button>
+                    <button class="filter" type="button" data-filter="coffee">Coffee & drinks</button>
+                    <button class="filter" type="button" data-filter="food">Food</button>
+                    <button class="filter" type="button" data-filter="snacks">Snacks</button>
+                    <button class="filter" type="button" data-filter="dessert">Desserts</button>
+                </div>
+
+                <div class="menu-grid">
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Coffee &amp; beverages</span><h3>Classic Cappuccino</h3></div><p>Espresso with silky steamed milk</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Coffee &amp; beverages</span><h3>Espresso</h3></div><p>A bold and aromatic coffee shot</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Coffee &amp; beverages</span><h3>Americano</h3></div><p>Espresso diluted with hot water</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Coffee &amp; beverages</span><h3>Mocha Coffee</h3></div><p>Espresso blended with chocolate</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Coffee &amp; beverages</span><h3>Latte</h3></div><p>Smooth espresso with creamy milk</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Coffee &amp; beverages</span><h3>Hot Chocolate</h3></div><p>Warm chocolate comfort in every sip</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Cold drinks</span><h3>Classic Cold Coffee</h3></div><p>Chilled, creamy and refreshing</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Cold drinks</span><h3>Chocolate Milkshake</h3></div><p>Rich chocolate with cold milk</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Cold drinks</span><h3>Strawberry Milkshake</h3></div><p>Sweet strawberry and creamy milk</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Cold drinks</span><h3>Oreo Milkshake</h3></div><p>Cookies, cream and chocolate</p></article>
+                    <article class="menu-card reveal" data-category="coffee"><div><span class="category">Cold drinks</span><h3>Vanilla Milkshake</h3></div><p>Classic vanilla blended smooth</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Pizza</span><h3>Margherita Pizza</h3></div><p>Classic tomato, cheese and herbs</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Pizza</span><h3>Farmhouse Pizza</h3></div><p>Fresh vegetables on a cheesy base</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Pizza</span><h3>Cheese Burst Pizza</h3></div><p>Loaded with melted, gooey cheese</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Pizza</span><h3>Paneer Pizza</h3></div><p>A flavorful paneer favorite</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Pizza</span><h3>Veggie Delight Pizza</h3></div><p>Garden vegetables and melted cheese</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Sandwiches</span><h3>Classic Veg Sandwich</h3></div><p>Fresh vegetables in every bite</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Sandwiches</span><h3>Cheese Sandwich</h3></div><p>Comforting and full of cheese</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Sandwiches</span><h3>Grilled Sandwich</h3></div><p>Crisp outside, warm and delicious inside</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Sandwiches</span><h3>Paneer Sandwich</h3></div><p>Soft paneer in a satisfying grill</p></article>
+                    <article class="menu-card reveal" data-category="food"><div><span class="category">Sandwiches</span><h3>Club Sandwich</h3></div><p>A classic stacked sandwich</p></article>
+                    <article class="menu-card reveal" data-category="snacks"><div><span class="category">Snacks &amp; fries</span><h3>Classic French Fries</h3></div><p>The timeless crispy favorite</p></article>
+                    <article class="menu-card reveal" data-category="snacks"><div><span class="category">Snacks &amp; fries</span><h3>Peri Peri Fries</h3></div><p>Crispy fries with a spicy kick</p></article>
+                    <article class="menu-card reveal" data-category="snacks"><div><span class="category">Snacks &amp; fries</span><h3>Cheese Fries</h3></div><p>Golden fries topped with cheese</p></article>
+                    <article class="menu-card reveal" data-category="snacks"><div><span class="category">Snacks &amp; fries</span><h3>Veg Nuggets</h3></div><p>Crispy bites for easy snacking</p></article>
+                    <article class="menu-card reveal" data-category="snacks"><div><span class="category">Snacks &amp; fries</span><h3>Garlic Bread</h3></div><p>Toasted, buttery and aromatic</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Cakes</span><h3>Chocolate Cake</h3></div><p>Rich, soft and chocolatey</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Cakes</span><h3>Black Forest Cake</h3></div><p>Chocolate, cream and cherries</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Cakes</span><h3>Red Velvet Cake</h3></div><p>Soft layers with a creamy finish</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Cakes</span><h3>Butterscotch Cake</h3></div><p>Sweet caramel and crunchy butterscotch</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Cakes</span><h3>Vanilla Cake</h3></div><p>A light classic vanilla treat</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Brownies</span><h3>Classic Chocolate Brownie</h3></div><p>Rich chocolate baked to perfection</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Brownies</span><h3>Walnut Brownie</h3></div><p>Chocolate and crunchy walnut</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Brownies</span><h3>Choco Lava Brownie</h3></div><p>Warm chocolate with a molten center</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Brownies</span><h3>Fudge Brownie</h3></div><p>Dense, soft and deeply chocolatey</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Ice cream</span><h3>Vanilla</h3></div><p>Classic creamy vanilla</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Ice cream</span><h3>Chocolate</h3></div><p>Classic cocoa sweetness</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Ice cream</span><h3>Strawberry</h3></div><p>Fruity, creamy and refreshing</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Ice cream</span><h3>Butterscotch</h3></div><p>Sweet caramel with a creamy finish</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Ice cream</span><h3>Mango</h3></div><p>Tropical mango flavor</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Ice cream</span><h3>Black Currant</h3></div><p>Berry-rich and refreshing</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Ice cream</span><h3>Oreo</h3></div><p>Cookies and creamy vanilla</p></article>
+                    <article class="menu-card reveal" data-category="dessert"><div><span class="category">Ice cream</span><h3>Chocolate Chip</h3></div><p>Creamy vanilla with chocolate chips</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="experience">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <div>
+                        <span class="eyebrow">Why Miru's</span>
+                        <h2>More than just a cafe</h2>
+                    </div>
+                </div>
+                <div class="experience-grid">
+                    <article class="experience-card reveal"><div class="icon">☕</div><h3>Freshly brewed</h3><p>Comforting coffee prepared fresh for every cup and every craving.</p></article>
+                    <article class="experience-card reveal"><div class="icon">✨</div><h3>Cozy moments</h3><p>A warm, relaxing atmosphere made for conversations and quiet breaks.</p></article>
+                    <article class="experience-card reveal"><div class="icon">♡</div><h3>Made with care</h3><p>Quality ingredients and friendly service, from our cafe to your table.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="visit" id="contact">
+            <div class="container">
+                <div class="visit-box reveal">
+                    <div>
+                        <h2>Visit us today.</h2>
+                        <p>Relax, refresh and enjoy delicious treats at Miru's Cafe.</p>
+                    </div>
+                    <div class="visit-actions">
+                        <a class="button" href="https://wa.me/919150353912" target="_blank" rel="noopener">Chat on WhatsApp</a>
+                        <a class="button alternate" href="../">View the other design</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand"><img src="miru-logo.png" alt="">Miru's Cafe</div>
+                    <p>Where Every Sip Feels Special!</p>
+                </div>
+                <div>
+                    <h3>Explore</h3>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#about">About us</a>
+                        <a href="#menu">Menu</a>
+                    </div>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <div class="footer-links">
+                        <span>Coimbatore, Tamil Nadu</span>
+                        <a href="tel:+919150353912">+91 9150353912</a>
+                        <a href="mailto:devakar.v2008@gmail.com">devakar.v2008@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Miru's Cafe. All Rights Reserved.</span>
+                <span>Made with warmth and good coffee.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const toggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        toggle.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.textContent = open ? '×' : '☰';
+            document.body.classList.toggle('menu-open', open);
+        });
+
+        navLinks.addEventListener('click', (event) => {
+            if (event.target.matches('a')) {
+                navLinks.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.textContent = '☰';
+                document.body.classList.remove('menu-open');
+            }
+        });
+
+        document.querySelectorAll('.filter').forEach((button) => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.filter').forEach((item) => item.classList.remove('active'));
+                button.classList.add('active');
+                const filter = button.dataset.filter;
+
+                document.querySelectorAll('.menu-card').forEach((card) => {
+                    card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+                });
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+    </script>
+</body>
+</html>
